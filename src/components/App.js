@@ -1,7 +1,6 @@
 import React from "react";
 
 const App = () => {
-
     const relatives = [
         "Father",
         "Mother",
@@ -12,7 +11,14 @@ const App = () => {
 
     return (
         <div id="main">
-            <ol key="relativeList">
+            <ol
+                key="relativeList"
+                ref={(element) => {
+                    if (element) {
+                        element.setAttribute("key", "relativeList");
+                    }
+                }}
+            >
                 {relatives.map((relative, index) => {
                     return (
                         <li key={`relativeListItem${index + 1}`}>
